@@ -9,7 +9,7 @@
     </head>
     <body>
         <form class="search-ui" id="searchForm">
-            <input type="text" placeholder="Search anything..." id="searchBar" autocomplete="off">
+            <input type="text" placeholder="Search anything..." id="searchBar" autocomplete="off" autofocus>
             <button type="submit" style="background-color: rgba(0,0,0,0);" onclick="window.location.href=`https://${document.getElementById('searchURL').value}?q=${document.getElementById('searchBar').value}`">
                 <i class="fa-solid fa-xl fa-magnifying-glass"></i>
             </button>
