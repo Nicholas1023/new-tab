@@ -3,7 +3,7 @@ const API_KEY = import.meta.env.VITE_NASA_API_KEY;
 let date = new Date();
 date.setDate(date.getDate() - 1); 
 let day = date.getDate();
-let year = date.getFullYear();
+let year = String(date.getFullYear()).slice(2);
 let month = date.getMonth() + 1;
 let currentPin = JSON.parse(localStorage.getItem("pinned")) || [];
 currentPin.forEach(URLtoPin => {
@@ -14,10 +14,10 @@ currentPin.forEach(URLtoPin => {
     document.getElementById("pinned").appendChild(pinNew);
 });
 
-fetch(`https://science.nasa.gov/wp-json/wp/v2/apod-basic?api_key=${API_KEY}&date=${year}-${month}-${day}`).then(response => response.json()).then(data => {
+fetch(`https://science.nasa.gov/wp-json/wp/v2/apod-basic/${year}${month}${day}?api_key=${API_KEY}`).then(response => response.json()).then(data => {
     document.body.background=data.hdurl;
     if (data.copyright != undefined) {
-        document.getElementById("imageCopyright").textContent=`Attribution: Background image from NASA APOD API. Image copyright: ${data.copyright}`;
+        document.getElementById("imageCopyright").innerHTML=`Attribution: Background image from NASA APOD API. Image copyright: ${data.copyright}`;
     };
 });
 
