@@ -14,7 +14,7 @@ currentPin.forEach(URLtoPin => {
     document.getElementById("pinned").appendChild(pinNew);
 });
 
-fetch(`https://science.nasa.gov/wp-json/wp/v2/apod-basic/${year}${month}${day}?api_key=${API_KEY}`).then(response => response.json()).then(data => {
+fetch(`https://science.nasa.gov/wp-json/wp/v2/apod-basic/${year}${month}${String(day).padStart(2, '0')}?api_key=${API_KEY}`).then(response => response.json()).then(data => {
     document.body.background=data.hdurl;
     if (data.copyright != undefined) {
         document.getElementById("imageCopyright").innerHTML=`Attribution: Background image from NASA APOD API. Image copyright: ${data.copyright}`;
