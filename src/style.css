@@ -54,6 +54,10 @@ select, button {
   justify-content: space-around;
 }
 
+.footer-content a {
+  margin: 0;
+}
+
 footer {
   display: flex;
   flex-direction: column;
