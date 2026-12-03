@@ -78,7 +78,7 @@ function time() {
         monthName = "October";
     } else if (month == 11) {
         monthName = "November";
-    } else if (month == 9) {
+    } else if (month == 12) {
         monthName = "December";
     }
     document.getElementById("time").innerHTML = `${displayDate.getDate()} ${monthName} ${displayDate.getFullYear()}, ${displayDate.toLocaleTimeString()}`;
